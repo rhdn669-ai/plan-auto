@@ -1,0 +1,13 @@
+name = "plan-auto"
+main = "worker/index.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+binding = "ASSETS"
+
+# routes 는 Cloudflare 대시보드 / 배포 후 `wrangler deploy --route` 또는
+# 별도 커스텀 도메인 연결(`plan-auto.com`)로 설정.
+# AI API 키는 로컬에서 .dev.vars, 운영에서는 `wrangler secret put ANTHROPIC_API_KEY`
